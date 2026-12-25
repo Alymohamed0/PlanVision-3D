@@ -8,6 +8,7 @@
     <title>PlanVision 3D — Floor Plan Studio</title>
     <script type="module" crossorigin src="./assets/index-DibucZYy.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BjQQb40x.css">
+  <style>.sidebar > section:first-child { display: none; }</style>
   <script>
 const nativeFetch = window.fetch.bind(window);
 window.fetch = async function(input, options) {
@@ -20,7 +21,12 @@ window.fetch = async function(input, options) {
 };
 window.addEventListener('DOMContentLoaded', () => {
   const notice = document.createElement('div');
-  notice.textContent = 'Interactive sample demo · Run PlanVision locally to analyze your own images.';
+  notice.append('Interactive sample demo · ');
+  const link = document.createElement('a');
+  link.href = 'https://github.com/Alymohamed0/PlanVision-3D#run-locally';
+  link.textContent = 'Run locally to analyze your own images';
+  link.style.color = 'inherit';
+  notice.append(link);
   notice.style.cssText = 'background:#dcece4;color:#183a2d;padding:10px 20px;text-align:center;font:14px system-ui';
   document.body.prepend(notice);
 });
