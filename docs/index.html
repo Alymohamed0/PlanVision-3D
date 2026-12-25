@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101f25">
+    <link rel="icon" href="./icon.png" type="image/png">
+    <title>PlanVision 3D — Floor Plan Studio</title>
+    <script type="module" crossorigin src="./assets/index-DibucZYy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BjQQb40x.css">
+  <script>
+const nativeFetch = window.fetch.bind(window);
+window.fetch = async function(input, options) {
+  if (typeof input === 'string' && input.startsWith('/api/')) {
+    if (input === '/api/samples') return nativeFetch('./data/samples.json');
+    if (input.startsWith('/api/samples/')) return nativeFetch('./data/' + input.split('/').pop() + '.json');
+    return new Response(JSON.stringify({detail: 'Image analysis requires the local Python app. See the repository setup guide.'}), {status: 503, headers: {'Content-Type': 'application/json'}});
+  }
+  return nativeFetch(input, options);
+};
+window.addEventListener('DOMContentLoaded', () => {
+  const notice = document.createElement('div');
+  notice.textContent = 'Interactive sample demo · Run PlanVision locally to analyze your own images.';
+  notice.style.cssText = 'background:#dcece4;color:#183a2d;padding:10px 20px;text-align:center;font:14px system-ui';
+  document.body.prepend(notice);
+});
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

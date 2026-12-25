@@ -1,0 +1,7 @@
+.venv/
+.npm-cache/
+node_modules/
+__pycache__/
+.ipynb_checkpoints/
+outputs/
+.frontend-tools/
